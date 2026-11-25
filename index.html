@@ -77,14 +77,69 @@
   .scene .lbl { font-size: 13px; font-weight: 600; color: var(--deep); }
   .scene .big { font-size: 34px; font-weight: 700; line-height: 1.2; color: var(--ink); }
   .scene .big small { font-size: 16px; font-weight: 600; margin-inline-start: 6px; }
-  .w1 { animation: drift 9s ease-in-out infinite alternate; }
-  .w2 { animation: drift 7s ease-in-out infinite alternate-reverse; }
-  .w3 { animation: drift 11s ease-in-out infinite alternate; }
-  .spout { animation: spout 3.2s ease-in-out infinite; transform-origin: 64px 34px; }
-  .bob { animation: bob 5s ease-in-out infinite alternate; }
-  @keyframes drift { from { transform: translateX(-14px); } to { transform: translateX(14px); } }
+  .scene { touch-action: manipulation; }
+  .scene .txt { pointer-events: none; }
+  .animal, #sun, .fishy { cursor: pointer; }
+  .w1, .w2, .w3, .bob, .spout, .eye, #whale, #orca, #sun, #gulls, .fishy, .drops, .cheek { transform-box: fill-box; transform-origin: center; }
+  /* the sea sways left and right, each layer at its own pace, with a gentle swell */
+  .w1 { animation: sway1 7s ease-in-out infinite alternate; }
+  .w2 { animation: sway2 5.5s ease-in-out infinite alternate; }
+  .w3 { animation: sway3 6.5s ease-in-out infinite alternate; }
+  @keyframes sway1 { from { transform: translate(-24px, 1.5px); } to { transform: translate(24px, -1.5px); } }
+  @keyframes sway2 { from { transform: translate(27px, -2px); } to { transform: translate(-27px, 2px); } }
+  @keyframes sway3 { from { transform: translate(-30px, 2px); } to { transform: translate(30px, -2px); } }
+  .bob { animation: bob 4.5s ease-in-out infinite alternate; }
+  @keyframes bob { from { transform: translateY(-2.5px) rotate(-1.2deg); } to { transform: translateY(3.5px) rotate(1.2deg); } }
+  .spout { transform-origin: 50% 100%; animation: spout 3.2s ease-in-out infinite; }
   @keyframes spout { 0%, 100% { opacity: .35; transform: scaleY(.7); } 50% { opacity: 1; transform: scaleY(1); } }
-  @keyframes bob { from { transform: translateY(-2px); } to { transform: translateY(3px); } }
+  .eye { animation: blink 5.5s infinite; }
+  @keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+  .cheek { opacity: 0; transition: opacity .3s; }
+  .drops { opacity: 0; }
+  .fishy { animation: swim 28s linear infinite; animation-delay: -6s; }
+  @keyframes swim { from { transform: translate(-40px, 160px); } to { transform: translate(460px, 152px); } }
+  .fishy.dart { animation-duration: 5s; }
+  #gulls { animation: glide 12s ease-in-out infinite alternate; }
+  @keyframes glide { from { transform: translate(0, 0); } to { transform: translate(16px, -4px); } }
+
+  /* taps */
+  #whale.sing { animation: wiggle 2.1s ease-in-out; }
+  #whale.sing .spout { animation: burst 2.1s ease-out; }
+  #whale.sing .drops { animation: drops 1.5s ease-out; }
+  #whale.sing .cheek { opacity: .9; }
+  @keyframes wiggle { 0%, 100% { transform: none; } 15% { transform: translateY(-5px) rotate(-4deg); } 40% { transform: translateY(1px) rotate(3deg); } 65% { transform: translateY(-3px) rotate(-2.5deg); } 85% { transform: rotate(1.5deg); } }
+  @keyframes burst { 0% { opacity: .5; transform: scale(.7); } 20%, 70% { opacity: 1; transform: scale(1.9); } 100% { opacity: .35; transform: scale(.7); } }
+  @keyframes drops { 0% { opacity: 0; transform: translateY(18px) scale(.6); } 25% { opacity: 1; } 100% { opacity: 0; transform: translateY(-26px) scale(1.5); } }
+  #orca.dive { animation: dive 2.2s cubic-bezier(.45, .05, .35, 1); }
+  @keyframes dive {
+    0% { transform: none; }
+    16% { transform: translate(8px, 26px) rotate(26deg); }
+    32% { transform: translate(16px, 98px) rotate(34deg); }
+    50% { transform: translate(-22px, 98px) rotate(-30deg); }
+    68% { transform: translate(-6px, -30px) rotate(-22deg); }
+    84% { transform: translate(4px, -8px) rotate(9deg); }
+    100% { transform: none; }
+  }
+  #orca.nod { animation: nod .7s ease-in-out; }
+  @keyframes nod { 0%, 100% { transform: none; } 40% { transform: translateY(9px) rotate(7deg); } 70% { transform: translateY(-4px) rotate(-3deg); } }
+  #sun.glow { animation: glow .9s ease-out; }
+  @keyframes glow { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.22); } }
+  #gulls.fly { animation: fly 2.6s ease-in-out; }
+  @keyframes fly { 0% { transform: none; } 50% { transform: translate(150px, -14px); } 51% { opacity: 0; } 52% { transform: translate(-120px, 6px); opacity: 0; } 60% { opacity: .95; } 100% { transform: none; } }
+  .ripple { fill: none; stroke: #EAF4F5; stroke-width: 1.6; transform-box: fill-box; transform-origin: center; animation: ripple .9s ease-out forwards; }
+  @keyframes ripple { from { transform: scale(.4); opacity: .95; } to { transform: scale(5); opacity: 0; } }
+  .pop { fill: none; stroke: #EAF4F5; stroke-width: 1.4; transform-box: fill-box; animation: pop 1.1s ease-out forwards; }
+  @keyframes pop { from { transform: translateY(0); opacity: .95; } to { transform: translateY(-34px); opacity: 0; } }
+  .spray { fill: #EAF4F5; transform-box: fill-box; animation: spray .8s ease-out forwards; }
+  @keyframes spray { from { transform: translate(0, 0); opacity: 1; } to { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
+  .heart { position: absolute; width: 18px; height: 18px; pointer-events: none; animation: heart 1.8s ease-out forwards; }
+  @keyframes heart { 0% { transform: translate(0, 6px) scale(.4); opacity: 0; } 20% { opacity: 1; } 100% { transform: translate(var(--hx), -64px) scale(1.15); opacity: 0; } }
+  .tip { position: absolute; bottom: 8px; inset-inline-start: 50%; transform: translateX(50%); background: rgba(255,255,255,.92); color: var(--deep); font-size: 12.5px; font-weight: 600; padding: 5px 12px; border-radius: 999px; white-space: nowrap; pointer-events: none; animation: tip 5s ease forwards; }
+  [dir="ltr"] .tip { transform: translateX(-50%); }
+  @keyframes tip { 0% { opacity: 0; } 12%, 80% { opacity: 1; } 100% { opacity: 0; } }
+  .fluke { pointer-events: auto; cursor: pointer; transform-origin: 50% 100%; }
+  .fluke.slap { animation: slap .9s ease-in-out; }
+  @keyframes slap { 0%, 100% { transform: none; } 25% { transform: rotate(-16deg) translateY(4px); } 50% { transform: rotate(12deg); } 75% { transform: rotate(-6deg); } }
 
   .tabs { display: flex; background: var(--chip); border-radius: 14px; padding: 3px; margin-bottom: 14px; }
   .tab { flex: 1; background: none; border: none; color: var(--muted); padding: 9px; border-radius: 11px; font-size: 15px; font-weight: 600; }
@@ -142,7 +197,7 @@
   .item b { font-weight: 700; }
   .empty { color: var(--muted); font-size: 14px; padding: 6px 0; }
   #recent { padding-bottom: 64px; }
-  .fluke { position: absolute; pointer-events: none; width: 84px; bottom: 10px; inset-inline-end: 20px; }
+  .fluke { position: absolute; width: 84px; bottom: 10px; inset-inline-end: 20px; }
 
   .prow { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
   .prow .pn { display: flex; align-items: center; gap: 10px; font-weight: 600; }
@@ -177,7 +232,7 @@
   .field input { width: 100%; background: var(--foam); border: none; border-radius: 12px; padding: 12px 14px; font-size: 16px; color: var(--ink); outline: none; direction: ltr; text-align: left; }
   .help { color: var(--muted); font-size: 13px; margin-top: 12px; }
 
-  @media (prefers-reduced-motion: reduce) { *, .w1, .w2, .w3, .spout, .bob { animation: none !important; transition: none !important; } }
+  @media (prefers-reduced-motion: reduce) { *, .w1, .w2, .w3, .spout, .bob, .eye, .fishy, #gulls { animation: none !important; transition: none !important; } .fishy { display: none; } }
 </style>
 </head>
 <body>
@@ -208,48 +263,57 @@
     </header>
 
     <!-- The sea: what's left this month, with the whale and the orca -->
-    <div class="scene">
+    <div class="scene" id="scene">
       <svg viewBox="0 0 400 196" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-        <circle cx="46" cy="38" r="19" fill="#F2D9A6"/>
-        <g fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".9">
+        <g id="sun"><circle cx="46" cy="38" r="26" fill="#F2D9A6" opacity=".35"/><circle cx="46" cy="38" r="19" fill="#F2D9A6"/></g>
+        <g id="gulls" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".95">
           <path d="M104 30 q5 -6 10 0 q5 -6 10 0"/><path d="M138 50 q4 -5 8 0 q4 -5 8 0"/>
         </g>
         <!-- far water -->
-        <path class="w1" d="M-30 112 q12 -9 25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 V200 H-30 Z" fill="#9AD6DE"/>
+        <g class="w1"><path d="M-140 112 q12.5 -9 25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 V210 H-140 Z" fill="#9AD6DE"/><path d="M-140 112 q12.5 -9 25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0" fill="none" stroke="#DDF3F5" stroke-width="2" stroke-linecap="round"/></g>
         <!-- whale -->
-        <g class="bob"><g transform="translate(22 60) scale(.62)">
+        <g id="whale" class="animal"><g class="bob"><g transform="translate(22 60) scale(.62)">
           <g class="spout" fill="none" stroke="#6CC3CF" stroke-width="4.5" stroke-linecap="round"><path d="M62 30 C58 18 48 12 40 14"/><path d="M66 30 C70 18 80 12 88 14"/><path d="M64 28 V10"/></g>
+          <g class="drops" fill="#6CC3CF"><circle cx="36" cy="6" r="3"/><circle cx="64" cy="-2" r="3.4"/><circle cx="92" cy="6" r="3"/><circle cx="50" cy="-8" r="2.4"/><circle cx="78" cy="-8" r="2.4"/></g>
           <path d="M18 78 C16 52 52 36 104 38 C146 40 178 52 198 66 C206 58 216 44 234 40 C232 52 228 62 224 70 C232 74 240 84 242 96 C226 94 210 86 198 78 C170 100 120 108 78 104 C44 102 20 96 18 78 Z" fill="#1E7A93"/>
           <path d="M19 82 C36 100 84 108 128 102 C150 99 172 92 190 82 C160 90 120 94 84 92 C56 90 32 88 19 82 Z" fill="#CFEAEE"/>
           <g fill="none" stroke="#9FD3DB" stroke-width="1.6" stroke-linecap="round"><path d="M40 93 C60 98 84 100 104 99"/><path d="M54 98 C70 102 88 103 104 102"/></g>
           <path d="M96 92 C100 108 114 118 128 116 C120 108 114 98 112 90 Z" fill="#0F4C63"/>
-          <circle cx="50" cy="72" r="3.2" fill="#0C2D3F"/><circle cx="51" cy="71" r="1" fill="#fff"/>
+          <g class="eye"><circle cx="50" cy="72" r="3.2" fill="#0C2D3F"/><circle cx="51" cy="71" r="1" fill="#fff"/></g>
+          <ellipse class="cheek" cx="40" cy="80" rx="5" ry="3" fill="#F2A7A0"/>
           <path d="M24 84 C30 87 38 88 44 87" fill="none" stroke="#0F4C63" stroke-width="1.8" stroke-linecap="round"/>
-        </g></g>
+          <rect x="10" y="-12" width="240" height="134" fill="transparent"/>
+        </g></g></g>
         <!-- middle water -->
-        <path class="w2" d="M-30 142 q14 -10 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 V200 H-30 Z" fill="#3E9DB2"/>
+        <g class="w2"><path d="M-140 142 q14 -10 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 V210 H-140 Z" fill="#3E9DB2"/><path d="M-140 142 q14 -10 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0" fill="none" stroke="#7FC4D2" stroke-width="2" stroke-linecap="round"/></g>
+        <!-- a little fish passing by -->
+        <g class="fishy"><path d="M0 0 c4 -5 11 -5 15 -1 l5 -4 v10 l-5 -4 c-4 4 -11 4 -15 -1 Z" fill="#F2A7A0"/><circle cx="4" cy="-1" r=".9" fill="#0C2D3F"/></g>
         <!-- orca -->
-        <g class="bob" style="animation-delay:-2s"><g transform="translate(232 84) scale(.64)">
+        <g id="orca" class="animal"><g class="bob" style="animation-delay:-2s"><g transform="translate(232 84) scale(.64)">
           <path d="M232 76 C214 56 176 44 132 46 C96 48 62 60 44 72 C36 64 24 52 8 50 C12 62 16 70 20 76 C12 82 6 92 6 102 C22 98 36 90 46 84 C70 100 110 108 150 104 C186 100 216 92 232 76 Z" fill="#12222E"/>
           <path d="M124 47 C126 24 136 10 148 6 C146 22 150 36 160 46 Z" fill="#12222E"/>
           <path d="M232 76 C214 82 190 86 168 84 C150 82 140 88 132 96 C120 104 100 104 84 100 C110 108 150 108 180 100 C206 94 224 86 232 76 Z" fill="#F4FAFB"/>
           <ellipse cx="200" cy="66" rx="11" ry="4.6" transform="rotate(14 200 66)" fill="#F4FAFB"/>
           <path d="M88 54 C98 60 112 60 124 54 C114 51 100 50 88 54 Z" fill="#5E7482"/>
           <path d="M164 92 C162 108 152 118 140 120 C144 110 146 100 148 92 Z" fill="#12222E"/>
-        </g></g>
+          <rect x="0" y="0" width="240" height="124" fill="transparent"/>
+        </g></g></g>
         <!-- near water -->
-        <path class="w3" d="M-30 170 q16 -11 32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 V200 H-30 Z" fill="#0F4C63"/>
-        <g fill="none" stroke="#CFEAEE" stroke-width="1.5" opacity=".8"><circle cx="206" cy="156" r="4"/><circle cx="216" cy="144" r="2.2"/><circle cx="30" cy="162" r="3"/></g>
+        <g class="w3"><path d="M-140 170 q16 -11 32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 V210 H-140 Z" fill="#0F4C63"/><path d="M-140 170 q16 -11 32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0" fill="none" stroke="#2C7D95" stroke-width="2" stroke-linecap="round"/></g>
+        <g fill="none" stroke="#CFEAEE" stroke-width="1.5" opacity=".8" class="bub"><circle cx="206" cy="156" r="4"/><circle cx="216" cy="144" r="2.2"/><circle cx="30" cy="162" r="3"/></g>
+        <g id="fx"></g>
       </svg>
       <div class="txt">
         <div class="lbl">الباقي هذا الشهر</div>
         <div class="big"><bdi id="total">–</bdi><small>ريال</small></div>
       </div>
+      <div class="tip hidden" id="seaTip">الحوت والأوركا يتفاعلان مع اللمس</div>
     </div>
 
     <div class="card hidden" id="settings">
       <div class="label">الإعدادات</div>
       <button class="ghost wide hidden" id="goBack"></button>
+      <button class="ghost wide" id="soundToggle"></button>
       <button class="ghost wide" id="changeCfg">تغيير رابط التطبيق أو الرمز السري</button>
       <button class="ghost wide" id="closeSettings">إغلاق</button>
     </div>
@@ -419,6 +483,7 @@
       render(await api('nextMonth'));
       setMsg('msg', '');
       show('plan', `بدأ ${arMonth(data.month)}. وزّع مبلغك ثم احفظ.`);
+      sea.celebrate();
     } catch (e) {
       setMsg('msg', e.message === 'Unknown action' ? 'حدّث ملفي Code.gs و Api.gs في Apps Script أولاً.' : 'تعذّر بدء الشهر: ' + err(e), true);
     }
@@ -489,6 +554,7 @@
       ? `تم ✓ تجاوزت ${pot(cat)} بـ ${fmt(-c.left)} ريال`
       : `تم ✓ باقي ${fmt(c.left)} ريال في ${pot(cat)}`, c.left < 0);
     if (navigator.vibrate) navigator.vibrate(15);
+    sea.onDeduct();
     $('amt').value = ''; $('note').value = ''; $('amt').blur();
     api('add', { category: cat, amount: amt, note: note })
       .then(fresh => { if (fresh) render(fresh); })
@@ -624,9 +690,182 @@
       render(d);
       plan = planFrom(d.cats, 'budget'); editing = false; drawPlan();
       setMsg('pmsg', T.saved);
+      if ((Number($('avail').value) || 0) > 0 && plan.reduce((x, c) => x + (Number(c.amount) || 0), 0) === Number($('avail').value)) sea.celebrate();
     } catch (e) { setMsg('pmsg', T.saveFail + errText(e), true); }
     $('savePlan').disabled = false;
   };
+
+  // ---------- Sea life: taps, movement and sounds ----------
+  // All sounds are made here in code, so there are no sound files to load.
+  const sea = (function () {
+    const scene = $('scene'), svg = scene.querySelector('svg'), fx = $('fx');
+    const whale = $('whale'), orca = $('orca'), sun = $('sun'), gulls = $('gulls');
+    const fishy = scene.querySelector('.fishy'), fluke = document.querySelector('.fluke');
+    const NS = 'http://www.w3.org/2000/svg';
+    let soundOn = store.get('sea-sound') !== false, ctx = null, noise = null;
+
+    function audio() {
+      if (!soundOn) return null;
+      try {
+        ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+        if (ctx.state === 'suspended') ctx.resume();
+        return ctx;
+      } catch (_) { return null; }
+    }
+    function noiseBuf(a) {
+      if (!noise) {
+        noise = a.createBuffer(1, a.sampleRate, a.sampleRate);
+        const d = noise.getChannelData(0);
+        for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      }
+      return noise;
+    }
+    // a long, soft call that rises and falls, with an underwater echo
+    function whaleSong() {
+      const a = audio(); if (!a) return;
+      const t = a.currentTime, out = a.createGain(), lp = a.createBiquadFilter(), echo = a.createDelay(), fb = a.createGain();
+      lp.type = 'lowpass'; lp.frequency.value = 1100;
+      echo.delayTime.value = 0.27; fb.gain.value = 0.34;
+      out.connect(lp); lp.connect(a.destination); lp.connect(echo); echo.connect(fb); fb.connect(echo); echo.connect(a.destination);
+      out.gain.setValueAtTime(0.0001, t); out.gain.exponentialRampToValueAtTime(0.2, t + 0.2);
+      out.gain.setValueAtTime(0.2, t + 1.6); out.gain.exponentialRampToValueAtTime(0.0001, t + 2.2);
+      [[1, 1], [2, 0.22]].forEach(h => {
+        const o = a.createOscillator(), g = a.createGain(), lfo = a.createOscillator(), lg = a.createGain();
+        o.type = 'sine'; g.gain.value = h[1];
+        o.frequency.setValueAtTime(170 * h[0], t);
+        o.frequency.exponentialRampToValueAtTime(420 * h[0], t + 0.55);
+        o.frequency.exponentialRampToValueAtTime(300 * h[0], t + 1.0);
+        o.frequency.exponentialRampToValueAtTime(520 * h[0], t + 1.5);
+        o.frequency.exponentialRampToValueAtTime(230 * h[0], t + 2.2);
+        lfo.frequency.value = 5; lg.gain.value = 5 * h[0]; lfo.connect(lg); lg.connect(o.frequency);
+        o.connect(g); g.connect(out); o.start(t); lfo.start(t); o.stop(t + 2.3); lfo.stop(t + 2.3);
+      });
+    }
+    // quick clicks, then a bright whistle
+    function orcaCall(delay) {
+      const a = audio(); if (!a) return;
+      const t = a.currentTime + (delay || 0);
+      for (let i = 0; i < 6; i++) {
+        const src = a.createBufferSource(), hp = a.createBiquadFilter(), g = a.createGain(), at = t + i * 0.055;
+        src.buffer = noiseBuf(a); hp.type = 'highpass'; hp.frequency.value = 2600;
+        g.gain.setValueAtTime(0.16, at); g.gain.exponentialRampToValueAtTime(0.0001, at + 0.02);
+        src.connect(hp); hp.connect(g); g.connect(a.destination); src.start(at); src.stop(at + 0.03);
+      }
+      const o = a.createOscillator(), g = a.createGain(), w = t + 0.4;
+      o.type = 'sine';
+      o.frequency.setValueAtTime(1100, w); o.frequency.exponentialRampToValueAtTime(2100, w + 0.2); o.frequency.exponentialRampToValueAtTime(1500, w + 0.45);
+      g.gain.setValueAtTime(0.0001, w); g.gain.exponentialRampToValueAtTime(0.11, w + 0.05); g.gain.exponentialRampToValueAtTime(0.0001, w + 0.5);
+      o.connect(g); g.connect(a.destination); o.start(w); o.stop(w + 0.55);
+    }
+    function splash(delay, vol) {
+      const a = audio(); if (!a) return;
+      const t = a.currentTime + (delay || 0), src = a.createBufferSource(), bp = a.createBiquadFilter(), g = a.createGain();
+      src.buffer = noiseBuf(a); bp.type = 'bandpass'; bp.Q.value = 0.8;
+      bp.frequency.setValueAtTime(1900, t); bp.frequency.exponentialRampToValueAtTime(450, t + 0.5);
+      g.gain.setValueAtTime(vol || 0.28, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.55);
+      src.connect(bp); bp.connect(g); g.connect(a.destination); src.start(t); src.stop(t + 0.6);
+    }
+    function bloop(delay) {
+      const a = audio(); if (!a) return;
+      const t = a.currentTime + (delay || 0), o = a.createOscillator(), g = a.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(280, t); o.frequency.exponentialRampToValueAtTime(840, t + 0.11);
+      g.gain.setValueAtTime(0.17, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+      o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + 0.18);
+    }
+    function chime(delay) {
+      const a = audio(); if (!a) return;
+      [880, 1174.66, 1318.51].forEach((f, i) => {
+        const t = a.currentTime + (delay || 0) + i * 0.11, o = a.createOscillator(), g = a.createGain();
+        o.type = 'sine'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.09, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.6);
+        o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + 0.65);
+      });
+    }
+
+    // ---- movement ----
+    function act(el, cls, ms) {
+      if (!el || el.classList.contains(cls)) return false;
+      el.classList.add(cls);
+      setTimeout(() => el.classList.remove(cls), ms);
+      return true;
+    }
+    function svgPoint(e) {
+      const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+      return p.matrixTransform(svg.getScreenCTM().inverse());
+    }
+    function add(tag, attrs, cls, life) {
+      const el = document.createElementNS(NS, tag);
+      for (const k in attrs) el.setAttribute(k, attrs[k]);
+      el.setAttribute('class', cls); fx.appendChild(el);
+      setTimeout(() => el.remove(), life);
+      return el;
+    }
+    function ripple(x, y) {
+      add('circle', { cx: x, cy: y, r: 5 }, 'ripple', 950);
+      for (let i = 0; i < 3; i++) {
+        const b = add('circle', { cx: x + (i - 1) * 9, cy: y, r: 2 + i }, 'pop', 1250);
+        b.style.animationDelay = (i * 0.12) + 's';
+      }
+    }
+    function spray(x, y, delayMs) {
+      setTimeout(() => {
+        for (let i = 0; i < 7; i++) {
+          const d = add('circle', { cx: x, cy: y, r: 1.6 + Math.random() * 1.6 }, 'spray', 850);
+          d.style.setProperty('--dx', ((i - 3) * 9 + Math.random() * 6) + 'px');
+          d.style.setProperty('--dy', (-16 - Math.random() * 22) + 'px');
+        }
+      }, delayMs || 0);
+    }
+    function hearts(n) {
+      const sr = scene.getBoundingClientRect(), wr = whale.getBoundingClientRect();
+      for (let i = 0; i < n; i++) {
+        const h = document.createElement('span');
+        h.className = 'heart';
+        h.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 21C5 15.500 2.500 12 2.500 8.500A4.700 4.700 0 0 1 12 6.500 4.700 4.700 0 0 1 21.500 8.500C21.500 12 19 15.500 12 21Z" fill="#F2A7A0"/></svg>';
+        h.style.left = (wr.left - sr.left + wr.width * (0.2 + Math.random() * 0.5)) + 'px';
+        h.style.top = (wr.top - sr.top + 4) + 'px';
+        h.style.animationDelay = (i * 0.22) + 's';
+        h.style.setProperty('--hx', ((Math.random() - 0.5) * 36) + 'px');
+        scene.appendChild(h);
+        setTimeout(() => h.remove(), 2300 + i * 220);
+      }
+    }
+    function orcaSpot() {
+      const r = orca.getBoundingClientRect();
+      return svgPoint({ clientX: r.left + r.width / 2, clientY: r.top + r.height * 0.75 });
+    }
+
+    // ---- what each tap does ----
+    function sing() { if (act(whale, 'sing', 2150)) { whaleSong(); hearts(3); } }
+    function dive() {
+      const p = orcaSpot();
+      if (!act(orca, 'dive', 2250)) return;
+      splash(0.2, 0.2); spray(p.x, 150, 250);
+      splash(1.35); spray(p.x - 10, 150, 1350);
+      orcaCall(1.45);
+    }
+    whale.addEventListener('click', e => { e.stopPropagation(); sing(); });
+    orca.addEventListener('click', e => { e.stopPropagation(); dive(); });
+    sun.addEventListener('click', e => { e.stopPropagation(); act(sun, 'glow', 950); act(gulls, 'fly', 2650); chime(); });
+    fishy.addEventListener('click', e => { e.stopPropagation(); if (act(fishy, 'dart', 5000)) bloop(); });
+    svg.addEventListener('click', e => {
+      const p = svgPoint(e);
+      if (p.y > 108) { ripple(p.x, p.y); bloop(); }
+    });
+    if (fluke) fluke.addEventListener('click', () => { if (act(fluke, 'slap', 950)) splash(0.15, 0.2); });
+
+    function label() { $('soundToggle').textContent = soundOn ? 'الأصوات: تعمل' : 'الأصوات: مطفأة'; }
+    $('soundToggle').onclick = () => { soundOn = !soundOn; store.set('sea-sound', soundOn); label(); if (soundOn) bloop(); };
+    label();
+
+    if (!store.get('sea-tip')) { $('seaTip').classList.remove('hidden'); store.set('sea-tip', true); setTimeout(() => $('seaTip').classList.add('hidden'), 5200); }
+
+    return {
+      // the orca dips when you log a purchase; everyone celebrates a finished plan or a new month
+      onDeduct() { act(orca, 'nod', 750); bloop(); },
+      celebrate() { sing(); setTimeout(dive, 350); chime(0.2); }
+    };
+  })();
 
   // ---------- Start ----------
   async function refresh() {
