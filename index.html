@@ -188,9 +188,9 @@
     <header><div><h1>مرقب</h1><div class="monthrow"><span class="month">اربط جدولك</span></div></div></header>
     <div class="card">
       <div class="field"><label for="cfgUrl">رابط التطبيق من Apps Script</label>
-        <input id="cfgUrl" type="url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"></div>
+        <input id="cfgUrl" type="url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
       <div class="field"><label for="cfgKey">الرمز السري</label>
-        <input id="cfgKey" type="password" placeholder="sea-…" autocomplete="off"></div>
+        <input id="cfgKey" type="text" placeholder="sea-…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
       <button class="primary" id="cfgSave">ربط</button>
       <div class="msg" id="cfgMsg"></div>
       <p class="help">يُحفظ على هذا الجوال فقط، وتحتاجه مرة واحدة.</p>
@@ -318,7 +318,7 @@
   // The sheet keeps the pot names in English; these are only what you see on screen.
   const POT_AR = { 'Fuel': 'البنزين', 'Food': 'الأكل', 'Savings': 'الادخار', 'Emergency': 'الطوارئ', 'Personal & Fun': 'الترفيه', 'Odds & Ends': 'متفرقات' };
   const MONTHS = { January: 'يناير', February: 'فبراير', March: 'مارس', April: 'أبريل', May: 'مايو', June: 'يونيو', July: 'يوليو', August: 'أغسطس', September: 'سبتمبر', October: 'أكتوبر', November: 'نوفمبر', December: 'ديسمبر' };
-  const ERR_AR = { 'Wrong code': 'الرمز السري غير صحيح', 'Nothing to undo this month': 'لا توجد عملية للتراجع عنها هذا الشهر', 'This is the first month': 'هذا أول شهر', 'Enter an amount and pick a category': 'اكتب المبلغ واختر البند', 'Failed to fetch': 'تعذّر الاتصال، تأكد من الإنترنت', 'Keep at least one pot': 'لازم يبقى بند واحد على الأقل', 'Every pot needs a name': 'كل بند يحتاج اسماً', 'Two pots have the same name': 'يوجد بندان بنفس الاسم', 'That pot no longer exists': 'هذا البند لم يعد موجوداً' };
+  const ERR_AR = { 'Wrong code': 'الرمز السري غير صحيح', 'Nothing to undo this month': 'لا توجد عملية للتراجع عنها هذا الشهر', 'This is the first month': 'هذا أول شهر', 'Enter an amount and pick a category': 'اكتب المبلغ واختر البند', 'Failed to fetch': 'تعذّر الاتصال، تأكد من الإنترنت', 'Load failed': 'تعذّر الاتصال، تأكد من الإنترنت', 'Keep at least one pot': 'لازم يبقى بند واحد على الأقل', 'Every pot needs a name': 'كل بند يحتاج اسماً', 'Two pots have the same name': 'يوجد بندان بنفس الاسم', 'That pot no longer exists': 'هذا البند لم يعد موجوداً' };
   const pot = n => POT_AR[n] || n;
   const err = e => ERR_AR[e.message] || e.message;
   function arMonth(s) { return String(s || '').replace(/[A-Za-z]+/, m => MONTHS[m] || m); }
@@ -347,15 +347,30 @@
   let data = store.get('sea-cache');
 
   // ---------- API ----------
-  async function api(action, extra) {
-    const res = await fetch(cfg.url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(Object.assign({ key: cfg.key, action: action }, extra || {}))
-    });
-    const j = await res.json();
-    if (!j.ok) throw new Error(j.error || 'حدث خطأ');
+  // Requests go by POST. If this phone's browser can't complete a POST to Google,
+  // connecting switches to sending the same request in the link (GET) and remembers it.
+  async function send(mode, body) {
+    const opts = mode === 'get'
+      ? { method: 'GET', credentials: 'omit', redirect: 'follow', cache: 'no-store' }
+      : { method: 'POST', credentials: 'omit', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) };
+    const url = mode === 'get' ? cfg.url + '?p=' + encodeURIComponent(JSON.stringify(body)) + '&t=' + Date.now() : cfg.url;
+    const res = await fetch(url, opts);
+    const j = JSON.parse(await res.text());
+    if (!j.ok) { const er = new Error(j.error || 'Error'); er.fromScript = true; throw er; }
     return j.data;
+  }
+  async function api(action, extra) {
+    return send(cfg.mode || 'post', Object.assign({ key: cfg.key, action: action }, extra || {}));
+  }
+  // Used only when connecting: reading is safe to try both ways.
+  async function connect() {
+    try { cfg.mode = 'post'; return await api('summary'); }
+    catch (e) {
+      if (e.fromScript) throw e;
+      const first = e;
+      try { cfg.mode = 'get'; return await api('summary'); }
+      catch (e2) { if (e2.fromScript) throw e2; e2.first = first; throw e2; }
+    }
   }
 
   // ---------- Setup ----------
@@ -365,19 +380,25 @@
     if (cfg) { $('cfgUrl').value = cfg.url; $('cfgKey').value = cfg.key; }
   }
   $('cfgSave').onclick = async () => {
-    const url = $('cfgUrl').value.trim(), key = $('cfgKey').value.trim();
+    // pasted text often carries spaces, a full stop or invisible marks: remove them
+    const url = $('cfgUrl').value.replace(/[^\x21-\x7E]/g, ''), key = $('cfgKey').value.replace(/[^A-Za-z0-9_-]/g, '');
+    $('cfgUrl').value = url; $('cfgKey').value = key;
     if (!/^https:\/\/script\.google\.com\//.test(url)) return setMsg('cfgMsg', 'الصق الرابط الذي ينتهي بـ exec', true);
     if (!key) return setMsg('cfgMsg', 'اكتب الرمز السري', true);
     cfg = { url: url, key: key };
     $('cfgSave').disabled = true; setMsg('cfgMsg', 'جارٍ الربط…');
     try {
-      const d = await api('summary');
+      const d = await connect();
       store.set('sea-config', cfg);
       $('cfgSave').disabled = false; setMsg('cfgMsg', '');
       startApp(d);
     } catch (e) {
       $('cfgSave').disabled = false;
-      setMsg('cfgMsg', e.message === 'Wrong code' ? 'الرمز لا يطابق الموجود في Api.gs' : 'تعذّر الربط. تأكد من الرابط وأن النشر متاح للجميع (Anyone).', true);
+      const m = String(e && e.message || '');
+      setMsg('cfgMsg',
+        m === 'Wrong code' ? 'الرمز السري لا يطابق الموجود في Api.gs. تأكد منه حرفاً حرفاً.'
+        : e.fromScript ? 'خطأ من السكربت: ' + m
+        : 'هذا الجوال لم يستطع الوصول للرابط (' + m + '). جرّب إيقاف مانع الإعلانات أو VPN أو Private Relay، أو جرّب شبكة أخرى.', true);
     }
   };
   $('gear').onclick = () => $('settings').classList.toggle('hidden');
