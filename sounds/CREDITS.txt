@@ -1,0 +1,13 @@
+Sounds in this folder
+
+Real recordings (public domain / CC0):
+- whale-1..4.mp3  Humpback whale song, Glacier Bay National Park. Recorded by NPS, Chris Gabriele, 2020.
+                  Public domain (U.S. National Park Service). Cleaned of hydrophone noise and trimmed.
+- sea.mp3, splash.mp3  "Crashing Waves - Pacific Ocean" by SecureSubset, freesound.org/s/817075, CC0.
+                  sea.mp3 is a splash followed by waves that fade away; splash.mp3 is a single wave crash.
+
+Made for this app (synthesised, not recordings):
+- orca.mp3        An orca-style call: clicks, a pulsed call and a high whistle.
+- bubble.mp3      Bubbles.
+
+To use your own recording instead, replace a file here with an MP3 of the same name.
