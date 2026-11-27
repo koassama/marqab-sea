@@ -1,6 +1,6 @@
 // Keeps the app screen on the phone so it opens instantly.
 // Your data is never cached here; it always comes from your Google Sheet.
-const CACHE = 'marqab-sea-v16';
+const CACHE = 'marqab-sea-v17';
 const SHELL = ['./', 'index.html', 'manifest.json', 'icons/icon-192.png', 'icons/apple-touch-icon.png',
   'fonts/plex-arabic-400.woff2', 'fonts/plex-arabic-600.woff2', 'fonts/plex-arabic-700.woff2',
   'fonts/plex-latin-400.woff2', 'fonts/plex-latin-600.woff2', 'fonts/plex-latin-700.woff2'];

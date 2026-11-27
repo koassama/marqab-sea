@@ -71,11 +71,11 @@
   .gear { background: none; border: none; color: var(--muted); padding: 6px; border-radius: 10px; }
 
   /* ---------- the sea scene ---------- */
-  .scene { position: relative; height: 196px; border-radius: 26px; overflow: hidden; background: var(--sky); margin-bottom: 14px; }
+  .scene { position: relative; height: 196px; border-radius: 26px; overflow: hidden; margin-bottom: 14px; }
   .scene svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   .scene .txt { position: absolute; top: 16px; inset-inline-start: 20px; }
-  .scene .lbl { font-size: 13px; font-weight: 600; color: var(--deep); }
-  .scene .big { font-size: 34px; font-weight: 700; line-height: 1.2; color: var(--ink); }
+  .scene .lbl { font-size: 13px; font-weight: 600; }
+  .scene .big { font-size: 34px; font-weight: 700; line-height: 1.2; }
   .scene .big small { font-size: 16px; font-weight: 600; margin-inline-start: 6px; }
   .scene { touch-action: manipulation; }
   .scene .txt { pointer-events: none; }
@@ -142,7 +142,7 @@
   @keyframes slap { 0%, 100% { transform: none; } 25% { transform: rotate(-16deg) translateY(4px); } 50% { transform: rotate(12deg); } 75% { transform: rotate(-6deg); } }
 
   /* ---------- the opening moment: a small animated film, a line, then a kind word ---------- */
-  .moment { position: fixed; inset: 0; z-index: 50; background: var(--sky); overflow: hidden; transition: opacity .7s ease; }
+  .moment { position: fixed; inset: 0; z-index: 50; overflow: hidden; transition: opacity .7s ease, background 1.2s ease; }
   .moment.gone { opacity: 0; pointer-events: none; }
   .moment .msea { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   .m-sun, .m-rays, .m-gulls, .m-water, .m-whale, .m-orca, .m-spray circle, .m-bub circle { transform-box: fill-box; transform-origin: center; }
@@ -178,17 +178,17 @@
   @keyframes mBub { 0% { opacity: 0; transform: translateY(0); } 15% { opacity: .9; } 100% { opacity: 0; transform: translateY(-90px); } }
 
   .moment .a, .moment .b { position: absolute; left: 28px; right: 28px; top: calc(env(safe-area-inset-top, 0px) + 15%); display: flex; flex-direction: column; align-items: center; text-align: center; transition: opacity .6s ease, transform .6s ease; }
-  .moment .line { font-size: 25px; font-weight: 700; line-height: 1.75; color: var(--ink); max-width: 330px; }
+  .moment .line { font-size: 25px; font-weight: 700; line-height: 1.75; max-width: 330px; }
   .moment .line span { display: inline-block; opacity: 0; transform: translateY(14px); }
   .moment.play .line span { animation: mWord .6s ease forwards; }
   @keyframes mWord { to { opacity: 1; transform: none; } }
-  .moment .from { margin-top: 16px; font-size: 14px; font-weight: 600; color: var(--sea); opacity: 0; }
+  .moment .from { margin-top: 16px; font-size: 14px; font-weight: 600; opacity: 0; }
   .moment.play .from { animation: mFade .8s ease 2.6s forwards; }
   @keyframes mFade { to { opacity: 1; } }
   .moment .b { opacity: 0; transform: scale(.8); pointer-events: none; }
   .moment.two .a { opacity: 0; transform: translateY(-20px); }
   .moment.two .b { opacity: 1; transform: none; transition: opacity .5s ease, transform .7s cubic-bezier(.2, 1.5, .4, 1); }
-  .moment .kind { font-size: 42px; font-weight: 700; line-height: 1.5; color: var(--deep); }
+  .moment .kind { font-size: 42px; font-weight: 700; line-height: 1.5; }
   .moment .hearts { position: relative; width: 200px; height: 70px; margin-top: 2px; }
   .moment .hearts svg { position: absolute; bottom: 0; width: 24px; height: 24px; opacity: 0; }
   .moment.two .hearts svg { animation: mHeart 2.4s ease-out infinite; }
@@ -201,6 +201,56 @@
     .m-orca { display: none; }
     .moment .line span, .moment .from { opacity: 1 !important; transform: none !important; }
   }
+
+  /* ---------- the sea follows the time of day ---------- */
+  body { --sky-c: #DDF0F2; --sun-c: #F2D9A6; --w1: #9AD6DE; --f1: #DDF3F5; --w2: #3E9DB2; --f2: #7FC4D2; --w3: #0F4C63; --f3: #2C7D95;
+    --sc-text: var(--ink); --sc-label: var(--deep); --sc-kind: var(--deep); --gull: 1; --night: 0; --sunlow: 0px; }
+  body.t-dawn { --sky-c: #F8E6E0; --sun-c: #F6C98B; --w1: #A9D5DA; --f1: #F6E6DF; --w2: #4A9FB1; --f2: #93C9D2; --w3: #12506A; --f3: #2F8098; --sunlow: 40px; }
+  body.t-sunset { --sky-c: #F9D9C2; --sun-c: #EF9A5C; --w1: #9FC4CC; --f1: #F7D8BE; --w2: #3F8CA3; --f2: #E6B796; --w3: #124260; --f3: #2D6F8A; --sunlow: 42px; }
+  body.t-night { --sky-c: #0D2B45; --sun-c: #F4EBD0; --w1: #1F6680; --f1: #3C8CA6; --w2: #17506A; --f2: #2C7590; --w3: #0A2E45; --f3: #1B5570;
+    --sc-text: #EEF7F8; --sc-label: #9AD6DE; --sc-kind: #EEF7F8; --gull: 0; --night: 1; --sunlow: -2px; }
+  .scene, .moment { background: var(--sky-c); transition: background 1.2s ease; }
+  .c-w1 { fill: var(--w1); } .c-w2 { fill: var(--w2); } .c-w3 { fill: var(--w3); }
+  .c-f1 { stroke: var(--f1); } .c-f2 { stroke: var(--f2); } .c-f3 { stroke: var(--f3); }
+  .c-w1, .c-w2, .c-w3, .c-sun, .c-halo, .c-bite { transition: fill 1.2s ease; }
+  .c-sun { fill: var(--sun-c); } .c-halo { fill: var(--sun-c); opacity: .3; } .c-rays { stroke: var(--sun-c); }
+  .c-bite { fill: var(--sky-c); opacity: var(--night); }          /* turns the sun into a crescent moon at night */
+  body.t-night .c-halo { opacity: .12; } body.t-night .c-rays { opacity: 0; }
+  .sunpos { transform: translateY(var(--sunlow)); transition: transform 1.2s ease; }
+  #gulls, .m-gulls { opacity: var(--gull); }
+  .stars { opacity: var(--night); transition: opacity 1.2s ease; }
+  .stars circle { animation: twinkle 3.4s ease-in-out infinite; }
+  @keyframes twinkle { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+  .scene .lbl { color: var(--sc-label); } .scene .big { color: var(--sc-text); }
+  .moment .line { color: var(--sc-text); } .moment .from { color: var(--sc-label); } .moment .kind { color: var(--sc-kind); }
+  /* glowing jellyfish, only at night */
+  .jellies { display: none; }
+  body.t-night .jellies { display: inline; }
+  .jelly { cursor: pointer; }
+  .jelly > path { filter: drop-shadow(0 0 3px #7FE6FF); }
+  .jelly.j1 { animation: jelly 7s ease-in-out infinite alternate; } .jelly.j2 { animation: jelly 9s ease-in-out -3s infinite alternate; } .jelly.j3 { animation: jelly 8s ease-in-out -5s infinite alternate; }
+  @keyframes jelly { from { translate: -8px 5px; } to { translate: 10px -7px; } }
+  .jelly.pulse > path { animation: jpulse .9s ease-out; }
+  @keyframes jpulse { 30% { opacity: 1; filter: drop-shadow(0 0 9px #B8F5FF); } }
+  /* at night, touching the water leaves light behind */
+  body.t-night .ripple, body.t-night .pop { stroke: #9CF2FF; filter: drop-shadow(0 0 4px #5CE1F2); }
+  body.t-night .spray { fill: #9CF2FF; filter: drop-shadow(0 0 3px #5CE1F2); }
+
+  /* ---------- a message in a bottle ---------- */
+  #bottle { display: none; cursor: pointer; }
+  #bottle.on { display: inline; animation: bDrift 7s cubic-bezier(.2, .7, .3, 1) both; }
+  .bfloat { animation: bBob 3.2s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+  @keyframes bDrift { from { translate: -50px 152px; } to { translate: 150px 152px; } }
+  @keyframes bBob { from { transform: translateY(-2px) rotate(-5deg); } to { transform: translateY(3px) rotate(6deg); } }
+  .noteview { position: fixed; inset: 0; z-index: 45; background: rgba(12, 45, 63, .55); display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .paper { width: 100%; max-width: 360px; background: #FFFBF0; border-radius: 24px; padding: 26px 22px 22px; text-align: center; animation: paper .45s cubic-bezier(.2, 1.3, .4, 1); }
+  @keyframes paper { from { transform: scale(.8) rotate(-3deg); opacity: 0; } to { transform: none; opacity: 1; } }
+  .ptitle { font-size: 13px; font-weight: 700; color: var(--muted); }
+  .ptext { font-size: 20px; font-weight: 600; line-height: 1.9; color: var(--ink); margin: 14px 0 6px; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 52vh; overflow-y: auto; }
+  .nitem { padding: 11px 0; border-bottom: 1px solid var(--line); }
+  .nitem:last-child { border-bottom: none; }
+  .nitem .nt { font-weight: 600; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .nitem small { color: var(--muted); font-size: 12.5px; }
 
   .tabs { display: flex; background: var(--chip); border-radius: 14px; padding: 3px; margin-bottom: 14px; }
   .tab { flex: 1; background: none; border: none; color: var(--muted); padding: 9px; border-radius: 11px; font-size: 15px; font-weight: 600; }
@@ -300,21 +350,27 @@
   <!-- The opening moment: sunrise, sea, whale and orca, then the line and the kind word -->
   <div class="moment gone" id="moment" role="status">
     <svg class="msea" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <g class="m-sun"><circle cx="300" cy="470" r="66" fill="#F2D9A6" opacity=".3"/><circle class="m-rays" cx="300" cy="470" r="54" fill="none" stroke="#F2D9A6" stroke-width="5" stroke-dasharray="3 16" stroke-linecap="round"/><circle cx="300" cy="470" r="38" fill="#F2D9A6"/></g>
+      <g class="stars" fill="#fff"><circle cx="40" cy="60" r="1.8" style="animation-delay:0s"/><circle cx="96" cy="130" r="1.4" style="animation-delay:1.1s"/><circle cx="150" cy="40" r="2" style="animation-delay:2.2s"/><circle cx="210" cy="96" r="1.4" style="animation-delay:0.6s"/><circle cx="262" cy="30" r="1.7" style="animation-delay:1.7s"/><circle cx="318" cy="120" r="1.5" style="animation-delay:2.9s"/><circle cx="362" cy="60" r="1.9" style="animation-delay:0.3s"/><circle cx="60" cy="230" r="1.4" style="animation-delay:1.4s"/><circle cx="130" cy="300" r="1.7" style="animation-delay:2.5s"/><circle cx="240" cy="250" r="1.4" style="animation-delay:3.1s"/><circle cx="340" cy="290" r="1.6" style="animation-delay:1.9s"/><circle cx="190" cy="380" r="1.3" style="animation-delay:0.9s"/><circle cx="70" cy="400" r="1.5" style="animation-delay:2.0s"/><circle cx="372" cy="410" r="1.3" style="animation-delay:0.4s"/></g>
+      <g class="m-sun"><circle class="c-halo" cx="300" cy="470" r="66"/><circle class="m-rays c-rays" cx="300" cy="470" r="54" fill="none" stroke-width="5" stroke-dasharray="3 16" stroke-linecap="round"/><circle class="c-sun" cx="300" cy="470" r="38"/><circle class="c-bite" cx="316" cy="460" r="30"/></g>
       <g class="m-gulls" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M40 420 q7 -8 14 0 q7 -8 14 0"/><path d="M92 446 q5 -6 10 0 q5 -6 10 0"/><path d="M8 458 q4 -5 8 0 q4 -5 8 0"/></g>
       <g class="m-water">
-        <g class="w1"><path d="M-160 548 q12.5 -9 25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 V820 H-160 Z" fill="#9AD6DE"/><path d="M-160 548 q12.5 -9 25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0" fill="none" stroke="#DDF3F5" stroke-width="2.4" stroke-linecap="round"/></g>
+        <g class="w1"><path class="c-w1" d="M-160 548 q12.5 -9 25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 V820 H-160 Z"/><path class="c-f1" d="M-160 548 q12.5 -9 25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0" fill="none" stroke-width="2.4" stroke-linecap="round"/></g>
         <g class="m-whale"><use href="#whaleArt" transform="translate(-36 408) scale(1.5)"/></g>
-        <g class="w2"><path d="M-160 604 q14 -10 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 V820 H-160 Z" fill="#3E9DB2"/><path d="M-160 604 q14 -10 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0" fill="none" stroke="#7FC4D2" stroke-width="2.4" stroke-linecap="round"/></g>
+        <g class="w2"><path class="c-w2" d="M-160 604 q14 -10 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 V820 H-160 Z"/><path class="c-f2" d="M-160 604 q14 -10 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0" fill="none" stroke-width="2.4" stroke-linecap="round"/></g>
         <g class="m-orca"><use href="#orcaArt" transform="translate(-83 411) scale(1.2)"/></g>
         <g class="m-spray s1" fill="#EAF4F5"><circle cx="222" cy="676" r="3.4" style="--dx:-34px;--dy:-46px"/><circle cx="222" cy="676" r="2.6" style="--dx:-20px;--dy:-66px"/><circle cx="222" cy="676" r="3.2" style="--dx:-6px;--dy:-78px"/><circle cx="222" cy="676" r="2.4" style="--dx:8px;--dy:-70px"/><circle cx="222" cy="676" r="3.2" style="--dx:22px;--dy:-58px"/><circle cx="222" cy="676" r="2.6" style="--dx:36px;--dy:-40px"/><circle cx="222" cy="676" r="2" style="--dx:0px;--dy:-50px"/></g><g class="m-spray s2" fill="#EAF4F5"><circle cx="358" cy="676" r="3.4" style="--dx:-34px;--dy:-46px"/><circle cx="358" cy="676" r="2.6" style="--dx:-20px;--dy:-66px"/><circle cx="358" cy="676" r="3.2" style="--dx:-6px;--dy:-78px"/><circle cx="358" cy="676" r="2.4" style="--dx:8px;--dy:-70px"/><circle cx="358" cy="676" r="3.2" style="--dx:22px;--dy:-58px"/><circle cx="358" cy="676" r="2.6" style="--dx:36px;--dy:-40px"/><circle cx="358" cy="676" r="2" style="--dx:0px;--dy:-50px"/></g>
-        <g class="w3"><path d="M-160 684 q16 -12 32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 V820 H-160 Z" fill="#0F4C63"/><path d="M-160 684 q16 -12 32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0" fill="none" stroke="#2C7D95" stroke-width="2.4" stroke-linecap="round"/></g>
+        <g class="w3"><path class="c-w3" d="M-160 684 q16 -12 32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 V820 H-160 Z"/><path class="c-f3" d="M-160 684 q16 -12 32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0" fill="none" stroke-width="2.4" stroke-linecap="round"/></g>
         <g class="m-bub" fill="none" stroke="#CFEAEE" stroke-width="1.6"><circle cx="70" cy="770" r="4"/><circle cx="210" cy="784" r="3" style="animation-delay:1.3s"/><circle cx="330" cy="766" r="5" style="animation-delay:2.4s"/><circle cx="150" cy="790" r="2.5" style="animation-delay:3.1s"/></g>
       </g>
     </svg>
     <div class="a"><div class="line" id="mLine"></div><div class="from" id="mFrom"></div></div>
     <div class="b"><div class="kind" id="mKind"></div><div class="hearts"><svg viewBox="0 0 24 24" style="left:20px;--hx:-18px;animation-delay:0s" aria-hidden="true"><path d="M12 21C5 15.500 2.500 12 2.500 8.500A4.700 4.700 0 0 1 12 6.500 4.700 4.700 0 0 1 21.500 8.500C21.500 12 19 15.500 12 21Z" fill="#F2A7A0"/></svg><svg viewBox="0 0 24 24" style="left:64px;--hx:10px;animation-delay:0.5s" aria-hidden="true"><path d="M12 21C5 15.500 2.500 12 2.500 8.500A4.700 4.700 0 0 1 12 6.500 4.700 4.700 0 0 1 21.500 8.500C21.500 12 19 15.500 12 21Z" fill="#F2A7A0"/></svg><svg viewBox="0 0 24 24" style="left:108px;--hx:-8px;animation-delay:1.0s" aria-hidden="true"><path d="M12 21C5 15.500 2.500 12 2.500 8.500A4.700 4.700 0 0 1 12 6.500 4.700 4.700 0 0 1 21.500 8.500C21.500 12 19 15.500 12 21Z" fill="#F2A7A0"/></svg><svg viewBox="0 0 24 24" style="left:150px;--hx:16px;animation-delay:1.5s" aria-hidden="true"><path d="M12 21C5 15.500 2.500 12 2.500 8.500A4.700 4.700 0 0 1 12 6.500 4.700 4.700 0 0 1 21.500 8.500C21.500 12 19 15.500 12 21Z" fill="#F2A7A0"/></svg><svg viewBox="0 0 24 24" style="left:88px;--hx:-24px;animation-delay:1.9s" aria-hidden="true"><path d="M12 21C5 15.500 2.500 12 2.500 8.500A4.700 4.700 0 0 1 12 6.500 4.700 4.700 0 0 1 21.500 8.500C21.500 12 19 15.500 12 21Z" fill="#F2A7A0"/></svg></div></div>
     <div class="mfoot"><div class="mhint" id="mHint"></div><button class="mskip" id="mSkip">تخطّي</button></div>
+  </div>
+
+  <!-- A message that arrived in a bottle -->
+  <div class="noteview hidden" id="noteView" role="dialog" aria-label="رسالة في زجاجة">
+    <div class="paper"><div class="ptitle">رسالة في زجاجة</div><div class="ptext" id="noteText"></div><button class="primary" id="noteClose">إغلاق</button></div>
   </div>
 
 <div class="wrap">
@@ -346,12 +402,13 @@
     <!-- The sea: what's left this month, with the whale and the orca -->
     <div class="scene" id="scene">
       <svg viewBox="0 0 400 196" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-        <g id="sun"><circle cx="46" cy="38" r="26" fill="#F2D9A6" opacity=".35"/><circle cx="46" cy="38" r="19" fill="#F2D9A6"/></g>
+        <g class="stars" fill="#fff"><circle cx="92" cy="14" r="1.2" style="animation-delay:0s"/><circle cx="128" cy="40" r="0.9" style="animation-delay:1.1s"/><circle cx="160" cy="18" r="1.4" style="animation-delay:2.2s"/><circle cx="196" cy="58" r="0.9" style="animation-delay:0.6s"/><circle cx="228" cy="12" r="1.1" style="animation-delay:1.7s"/><circle cx="262" cy="70" r="1" style="animation-delay:2.9s"/><circle cx="300" cy="84" r="1.3" style="animation-delay:0.3s"/><circle cx="338" cy="92" r="0.9" style="animation-delay:1.4s"/><circle cx="372" cy="78" r="1.2" style="animation-delay:2.5s"/><circle cx="110" cy="72" r="0.9" style="animation-delay:3.1s"/><circle cx="20" cy="84" r="1" style="animation-delay:1.9s"/><circle cx="84" cy="96" r="0.8" style="animation-delay:0.9s"/></g>
+        <g class="sunpos"><g id="sun"><circle class="c-halo" cx="46" cy="38" r="26"/><circle class="c-sun" cx="46" cy="38" r="19"/><circle class="c-bite" cx="54" cy="33" r="15"/></g></g>
         <g id="gulls" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".95">
           <path d="M104 30 q5 -6 10 0 q5 -6 10 0"/><path d="M138 50 q4 -5 8 0 q4 -5 8 0"/>
         </g>
         <!-- far water -->
-        <g class="w1"><path d="M-140 112 q12.5 -9 25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 V210 H-140 Z" fill="#9AD6DE"/><path d="M-140 112 q12.5 -9 25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0" fill="none" stroke="#DDF3F5" stroke-width="2" stroke-linecap="round"/></g>
+        <g class="w1"><path class="c-w1" d="M-140 112 q12.5 -9 25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 V210 H-140 Z"/><path class="c-f1" d="M-140 112 q12.5 -9 25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0" fill="none" stroke-width="2" stroke-linecap="round"/></g>
         <!-- whale -->
         <g id="whale" class="animal"><g class="bob"><g id="whaleArt" transform="translate(22 60) scale(.62)">
           <g class="spout" fill="none" stroke="#6CC3CF" stroke-width="4.5" stroke-linecap="round"><path d="M62 30 C58 18 48 12 40 14"/><path d="M66 30 C70 18 80 12 88 14"/><path d="M64 28 V10"/></g>
@@ -366,7 +423,7 @@
           <rect x="10" y="-12" width="240" height="134" fill="transparent"/>
         </g></g></g>
         <!-- middle water -->
-        <g class="w2"><path d="M-140 142 q14 -10 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 V210 H-140 Z" fill="#3E9DB2"/><path d="M-140 142 q14 -10 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0" fill="none" stroke="#7FC4D2" stroke-width="2" stroke-linecap="round"/></g>
+        <g class="w2"><path class="c-w2" d="M-140 142 q14 -10 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 V210 H-140 Z"/><path class="c-f2" d="M-140 142 q14 -10 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0" fill="none" stroke-width="2" stroke-linecap="round"/></g>
         <!-- a little fish passing by -->
         <g class="fishy"><g transform="translate(20 0) scale(-1 1)"><path d="M0 0 c4 -5 11 -5 15 -1 l5 -4 v10 l-5 -4 c-4 4 -11 4 -15 -1 Z" fill="#F2A7A0"/><circle cx="4" cy="-1" r=".9" fill="#0C2D3F"/></g><rect x="-6" y="-11" width="32" height="22" fill="transparent"/></g>
         <!-- orca -->
@@ -379,8 +436,18 @@
           <path d="M164 92 C162 108 152 118 140 120 C144 110 146 100 148 92 Z" fill="#12222E"/>
           <rect x="0" y="0" width="240" height="124" fill="transparent"/>
         </g></g></g>
+        <g class="jellies"><g class="jelly j1" transform="translate(96 136)"><path d="M-9 0 a9 9 0 0 1 18 0 q-3 3 -6 0 q-3 3 -6 0 q-3 3 -6 0 Z" fill="#A9ECFF" opacity=".75"/><path d="M-5 2 q-2 6 1 11 M0 2 q2 7 -1 13 M5 2 q2 6 -1 10" fill="none" stroke="#A9ECFF" stroke-width="1.2" stroke-linecap="round" opacity=".7"/><rect x="-14" y="-12" width="28" height="30" fill="transparent"/></g><g class="jelly j2" transform="translate(318 176)"><path d="M-9 0 a9 9 0 0 1 18 0 q-3 3 -6 0 q-3 3 -6 0 q-3 3 -6 0 Z" fill="#A9ECFF" opacity=".75"/><path d="M-5 2 q-2 6 1 11 M0 2 q2 7 -1 13 M5 2 q2 6 -1 10" fill="none" stroke="#A9ECFF" stroke-width="1.2" stroke-linecap="round" opacity=".7"/><rect x="-14" y="-12" width="28" height="30" fill="transparent"/></g><g class="jelly j3" transform="translate(176 184)"><path d="M-9 0 a9 9 0 0 1 18 0 q-3 3 -6 0 q-3 3 -6 0 q-3 3 -6 0 Z" fill="#A9ECFF" opacity=".75"/><path d="M-5 2 q-2 6 1 11 M0 2 q2 7 -1 13 M5 2 q2 6 -1 10" fill="none" stroke="#A9ECFF" stroke-width="1.2" stroke-linecap="round" opacity=".7"/><rect x="-14" y="-12" width="28" height="30" fill="transparent"/></g></g>
+        <!-- a message in a bottle -->
+        <g id="bottle"><g class="bfloat"><g transform="scale(1.25) rotate(-16)">
+          <rect x="-13" y="-7" width="26" height="14" rx="6" fill="#E9F8F9" stroke="#7FC4D2" stroke-width="1.3"/>
+          <rect x="11" y="-3.500" width="9" height="7" rx="2" fill="#E9F8F9" stroke="#7FC4D2" stroke-width="1.3"/>
+          <rect x="19" y="-3" width="5" height="6" rx="1.500" fill="#C89B6A"/>
+          <rect x="-8" y="-4" width="13" height="8" rx="2" fill="#FFF6E0" stroke="#E2C99A" stroke-width="1"/>
+          <path d="M-5 -1.500 h7 M-5 1.500 h5" stroke="#D9B77E" stroke-width="1" stroke-linecap="round"/>
+          <rect x="-24" y="-20" width="58" height="40" fill="transparent"/>
+        </g></g></g>
         <!-- near water -->
-        <g class="w3"><path d="M-140 170 q16 -11 32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 V210 H-140 Z" fill="#0F4C63"/><path d="M-140 170 q16 -11 32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0" fill="none" stroke="#2C7D95" stroke-width="2" stroke-linecap="round"/></g>
+        <g class="w3"><path class="c-w3" d="M-140 170 q16 -11 32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 V210 H-140 Z"/><path class="c-f3" d="M-140 170 q16 -11 32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0" fill="none" stroke-width="2" stroke-linecap="round"/></g>
         <g fill="none" stroke="#CFEAEE" stroke-width="1.5" opacity=".8" class="bub"><circle cx="206" cy="156" r="4"/><circle cx="216" cy="144" r="2.2"/><circle cx="30" cy="162" r="3"/></g>
         <g id="fx"></g>
       </svg>
@@ -424,6 +491,11 @@
         <div class="recent-head"><div class="label">آخر العمليات</div><button class="ghost" id="undo">تراجع</button></div>
         <div id="recent"></div>
         <svg class="fluke" viewBox="0 0 100 74" aria-hidden="true"><path d="M43 74 C44 56 42 44 46 35 C32 35 12 27 3 8 C24 5 42 14 50 27 C58 14 76 5 97 8 C88 27 68 35 54 35 C58 44 56 56 57 74 Z" fill="#9AD6DE"/><path d="M22 70 q7 -7 14 0 t14 0 t14 0 t14 0" fill="none" stroke="#3E9DB2" stroke-width="3" stroke-linecap="round"/></svg>
+      </div>
+
+      <div class="card hidden" id="notesCard">
+        <div class="recent-head"><div class="label">رسائل البحر</div><button class="ghost hidden" id="notesMore">عرض الكل</button></div>
+        <div id="notesList"></div>
       </div>
     </div>
 
@@ -610,6 +682,8 @@
         <div class="bar"><div class="fill ${cls}" style="width:${c.left <= 0 ? 100 : pct}%"></div></div>${paceLine(c, d)}</div>`;
     }).join('');
     $('total').textContent = fmt(total);
+    showBottle(d.bottle);
+    renderNotes(d.notes || []);
     $('recent').innerHTML = d.recent && d.recent.length
       ? d.recent.map(r => `<div class="item"><div>${esc(pot(r.cat))}<small>${esc(arDate(r.date))}${r.note ? '، ' + esc(r.note) : ''}</small></div><b><bdi dir="ltr">−${fmt(r.amt)}</bdi></b></div>`).join('')
       : '<div class="empty">البحر هادئ، لا عمليات هذا الشهر بعد.</div>';
@@ -935,6 +1009,49 @@
   checkUpdate();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) checkUpdate(); });
   $('reloadApp').onclick = () => location.reload();
+
+  // ---------- The sea follows the time of day ----------
+  const PHASES = ['dawn', 'day', 'sunset', 'night'];
+  function phaseNow() {
+    const d = new Date(), h = d.getHours() + d.getMinutes() / 60;
+    return h < 5 ? 'night' : h < 7 ? 'dawn' : h < 16.5 ? 'day' : h < 18.5 ? 'sunset' : 'night';
+  }
+  function applyPhase(name) {
+    name = name || phaseNow();
+    PHASES.forEach(p => document.body.classList.toggle('t-' + p, p === name));
+    return name;
+  }
+  applyPhase();
+  setInterval(() => applyPhase(), 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) applyPhase(); });
+  document.querySelectorAll('.jelly').forEach(j => j.addEventListener('click', e => {
+    e.stopPropagation(); j.classList.remove('pulse'); void j.getBoundingClientRect(); j.classList.add('pulse'); sea.play('bubble');
+  }));
+
+  // ---------- Messages in a bottle ----------
+  // The messages are written in the Notes tab of the sheet. One floats in at a time.
+  let bottleNote = null, notesAll = false;
+  function showBottle(b) { bottleNote = b || null; $('bottle').classList.toggle('on', !!bottleNote); }
+  function renderNotes(list) {
+    $('notesCard').classList.toggle('hidden', !list.length);
+    $('notesMore').classList.toggle('hidden', list.length <= 3);
+    $('notesMore').textContent = notesAll ? 'أقل' : 'عرض الكل';
+    $('notesList').innerHTML = (notesAll ? list : list.slice(0, 3)).map(n =>
+      `<div class="nitem"><div class="nt">${esc(n.text)}</div><small>${esc(arDate(n.date))}</small></div>`).join('');
+  }
+  $('notesMore').onclick = () => { notesAll = !notesAll; renderNotes((data && data.notes) || []); };
+  $('bottle').addEventListener('click', e => {
+    e.stopPropagation();
+    if (!bottleNote) return;
+    const n = bottleNote;
+    $('noteText').textContent = n.text;
+    $('noteView').classList.remove('hidden');
+    sea.play('bubble');
+    if (data) { data.bottle = null; data.notes = [{ text: n.text, date: 'now' }].concat(data.notes || []); render(data); }
+    api('openNote', { row: n.row }).then(d => { if (d) render(d); }).catch(() => {});
+  });
+  $('noteClose').onclick = () => $('noteView').classList.add('hidden');
+  $('noteView').onclick = e => { if (e.target === $('noteView')) $('noteView').classList.add('hidden'); };
 
   // ---------- The opening moment ----------
   // Each time the app is opened: one line, then one kind word. A touch skips it.
